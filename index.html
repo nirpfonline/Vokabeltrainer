@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vokabeltrainer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Vokabeltrainer</h1>
+        <p class="hint">Importiere eine CSV-Datei (z.B. <code>de,it</code>) — erste Zeile kann Header sein.</p>
+
+        <div class="controls">
+            <input type="file" id="csvInput" accept=".csv">
+            <button id="startBtn">Start</button>
+            <button id="switchDirBtn">Richtung: <span id="dirLabel">Deutsch → Italienisch</span></button>
+        </div>
+
+        <div id="status">
+            <span id="loadedCount">Vokabeln geladen: 0</span>
+            <span id="progress">Fortschritt: 0 / 0</span>
+        </div>
+
+        <div id="quiz" style="display:none;">
+            <p id="question" class="question"></p>
+            <input type="text" id="answer" placeholder="Antwort eingeben" autocomplete="off">
+            <div class="btn-row">
+                <button id="checkBtn">Prüfen</button>
+                <button id="nextBtn">Nächste</button>
+                <button id="speakBtn">🔊 Aussprechen</button>
+            </div>
+            <p id="result" class="result"></p>
+        </div>
+
+        <footer>
+            <small>Als PWA installierbar: Safari → Teilen → Zum Home-Bildschirm</small>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
